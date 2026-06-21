@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دائرة التمويل التشجيعات بتطاوين</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+            height: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: linear-gradient(135deg, #28a745 0%, #8B4513 100%);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #228B22 0%, #654321 100%);
+            border-radius: 10px;
+            border: 2px solid #28a745;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #654321 0%, #228B22 100%);
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #28a745 0%, #8B4513 50%, #228B22 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            padding: 20px;
+            direction: rtl;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('6-1-780x454.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0.15;
+            z-index: -1;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3), 
+                        0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+            padding: 40px;
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 35px;
+            font-size: 32px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 2px;
+        }
+
+        .section {
+            margin-bottom: 35px;
+            padding: 25px;
+            background: linear-gradient(135deg, rgba(40, 167, 69, 0.08) 0%, rgba(139, 69, 19, 0.08) 100%);
+            border-radius: 15px;
+            border: 2px solid rgba(40, 167, 69, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .section:hover::before {
+            left: 100%;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(40, 167, 69, 0.2);
+            border-color: rgba(40, 167, 69, 0.4);
+        }
+
+        .section h2 {
+            color: #28a745;
+            margin-bottom: 25px;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section h2::before {
+            content: '';
+            width: 6px;
+            height: 30px;
+            background: linear-gradient(135deg, #28a745 0%, #8B4513 100%);
+            border-radius: 4px;
+            box-shadow: 0 2px 10px rgba(40, 167, 69, 0.4);
+        }
+
+        .form-group {
+            margin-bottom: 0;
+            position: relative;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 4px;
+            font-weight: 600;
+            color: #555;
+            font-size: 12px;
+            transition: color 0.3s;
+        }
+
+        input[type="date"],
+        input[type="number"],
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 6px 8px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 13px;
+            transition: all 0.3s ease;
+            background: white;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+            height: 32px;
+        }
+
+        input[type="date"]:focus,
+        input[type="number"]:focus,
+        input[type="text"]:focus,
+        select:focus {
+            outline: none;
+            border-color: #28a745;
+            box-shadow: 0 0 0 2px rgba(40, 167, 69, 0.1), 
+                        0 2px 6px rgba(40, 167, 69, 0.2);
+            transform: translateY(-1px);
+        }
+
+        input[type="date"]:hover,
+        input[type="number"]:hover,
+        input[type="text"]:hover,
+        select:hover {
+            border-color: #28a745;
+        }
+
+        .checkbox-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 0;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 6px;
+            background: rgba(102, 126, 234, 0.05);
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .checkbox-item:hover {
+            background: rgba(102, 126, 234, 0.1);
+            transform: translateY(-1px);
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: 14px;
+            height: 14px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .checkbox-item label {
+            margin: 0;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 11px;
+        }
+
+        .invoice-item {
+            background: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            border: 1px solid #e8e8e8;
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .invoice-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(40, 167, 69, 0.15);
+            border-color: #28a745;
+        }
+
+        .invoice-item::before {
+            content: 'فاتورة';
+            position: absolute;
+            top: -8px;
+            right: 15px;
+            background: linear-gradient(135deg, #28a745 0%, #8B4513 100%);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: bold;
+            box-shadow: 0 2px 6px rgba(40, 167, 69, 0.3);
+        }
+
+        .expense-item {
+            background: white;
+            padding: 8px 12px;
+            border-radius: 8px;
+            margin-bottom: 8px;
+            border: 1px solid #e8e8e8;
+            position: relative;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .expense-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(139, 69, 19, 0.15);
+            border-color: #8B4513;
+        }
+
+        .expense-item::before {
+            content: 'كشف مصاريف';
+            position: absolute;
+            top: -8px;
+            right: 15px;
+            background: linear-gradient(135deg, #8B4513 0%, #28a745 100%);
+            color: white;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: bold;
+            box-shadow: 0 2px 6px rgba(139, 69, 19, 0.3);
+        }
+
+        .btn {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 4px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #28a745 0%, #8B4513 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(40, 167, 69, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+            color: white;
+        }
+
+        .btn-success:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(40, 167, 69, 0.4);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(220, 53, 69, 0.4);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #6c757d 0%, #5a6268 100%);
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(108, 117, 125, 0.4);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+
+        .results-section {
+            background: linear-gradient(135deg, rgba(23, 162, 184, 0.1) 0%, rgba(32, 201, 151, 0.1) 100%);
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 35px;
+            border: 2px solid rgba(23, 162, 184, 0.2);
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .results-section h2 {
+            color: #17a2b8;
+            margin-bottom: 25px;
+            font-size: 24px;
+        }
+
+        .result-item {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            border-right: 5px solid #17a2b8;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        .result-item:hover {
+            transform: translateX(-5px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+        }
+
+        .result-item.valid {
+            border-right-color: #28a745;
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+        }
+
+        .result-item.invalid {
+            border-right-color: #dc3545;
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+        }
+
+        .result-item.warning {
+            border-right-color: #ffc107;
+            background: linear-gradient(135deg, #fff3cd 0%, #ffeeba 100%);
+        }
+
+        .result-item .status {
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 16px;
+            color: #333;
+        }
+
+        .result-item .details {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .invoice-result, .expense-result {
+            margin-top: 12px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.5;
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .invoice-result.valid, .expense-result.valid {
+            background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+            border-left: 4px solid #28a745;
+            color: #155724;
+        }
+
+        .invoice-result.invalid, .expense-result.invalid {
+            background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+            border-left: 4px solid #dc3545;
+            color: #721c24;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .total-section {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 50%, #17a2b8 100%);
+            background-size: 200% 200%;
+            animation: gradientTotal 5s ease infinite;
+            color: white;
+            padding: 35px;
+            border-radius: 15px;
+            margin-top: 25px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(40, 167, 69, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes gradientTotal {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .total-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .total-section h3 {
+            font-size: 26px;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .total-section .amount {
+            font-size: 42px;
+            font-weight: 800;
+            position: relative;
+            z-index: 1;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .row {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .col {
+            flex: 1;
+            min-width: 280px;
+        }
+
+        .equipment-type {
+            margin-top: 0;
+        }
+
+        /* Single row layout for invoices and expenses */
+        .single-row {
+            display: flex;
+            gap: 8px;
+            align-items: flex-end;
+            flex-wrap: wrap;
+        }
+
+        .single-row .form-group {
+            flex: 1;
+            min-width: 100px;
+            margin-bottom: 0;
+        }
+
+        .single-row .checkbox-group {
+            margin-top: 0;
+            align-items: flex-end;
+        }
+
+        .single-row .checkbox-item {
+            margin-bottom: 0;
+        }
+
+        /* Scrollable containers for large content */
+        .scrollable-container {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 10px;
+            margin-bottom: 20px;
+        }
+
+        .scrollable-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .scrollable-container::-webkit-scrollbar-track {
+            background: rgba(40, 167, 69, 0.1);
+            border-radius: 10px;
+        }
+
+        .scrollable-container::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #28a745 0%, #8B4513 100%);
+            border-radius: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+                margin: 10px;
+            }
+
+            h1 {
+                font-size: 26px;
+            }
+
+            .row {
+                flex-direction: column;
+            }
+
+            .col {
+                min-width: 100%;
+            }
+
+            .btn {
+                padding: 12px 20px;
+                font-size: 14px;
+            }
+        }
+
+        /* Floating action buttons */
+        .fab-container {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 1000;
+        }
+
+        .fab {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #28a745 0%, #8B4513 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(40, 167, 69, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .fab:hover {
+            transform: scale(1.1) rotate(90deg);
+            box-shadow: 0 6px 25px rgba(40, 167, 69, 0.5);
+        }
+
+        /* Tooltip */
+        [data-tooltip] {
+            position: relative;
+        }
+
+        [data-tooltip]::after {
+            content: attr(data-tooltip);
+            position: absolute;
+            bottom: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            margin-bottom: 8px;
+        }
+
+        [data-tooltip]:hover::after {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Header Section */
+        .header-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 30px;
+            background: linear-gradient(135deg, rgba(40, 167, 69, 0.1) 0%, rgba(139, 69, 19, 0.1) 100%);
+            border-radius: 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo-container {
+            flex: 0 0 auto;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            border-radius: 50%;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            border: 4px solid #28a745;
+            transition: transform 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .title-container {
+            flex: 1;
+            text-align: center;
+            min-width: 280px;
+        }
+
+        .title-container h1 {
+            font-size: 28px;
+            margin: 0 0 10px 0;
+            background: linear-gradient(135deg, #28a745 0%, #8B4513 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 800;
+        }
+
+        .title-container h2 {
+            font-size: 20px;
+            margin: 0;
+            color: #555;
+            font-weight: 600;
+        }
+
+        .banner-container {
+            flex: 0 0 auto;
+        }
+
+        .banner-image {
+            width: 200px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            border: 3px solid #28a745;
+            transition: transform 0.3s ease;
+        }
+
+        .banner-image:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-section">
+            <div class="logo-container">
+                <img src="شعار مندوبية.jpg" alt="شعار المندوبية الجهوية للتنمية الفلاحية بتطاوين" class="logo">
+            </div>
+            <div class="title-container">
+                <h1>المندوبية الجهوية للتنمية الفلاحية بتطاوين</h1>
+                <h2>دائرة التمويل التشجيعات</h2>
+            </div>
+            <div class="banner-container">
+                <img src="490144120_1263669661757772_2148358970621736354_n.jpg" alt="حقل زراعي" class="banner-image">
+            </div>
+        </div>
+
+        <!-- قسم تاريخ التصريح بالاستثمار -->
+        <div class="section">
+            <h2>تاريخ التصريح بالاستثمار</h2>
+            <div class="form-group">
+                <label for="declarationDate">أدخل تاريخ التصريح بالاستثمار:</label>
+                <input type="date" id="declarationDate" required>
+            </div>
+        </div>
+
+        <!-- قسم الفواتير -->
+        <div class="section">
+            <h2>الفواتير</h2>
+            <div class="scrollable-container" id="invoicesContainer"></div>
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="addInvoice()" data-tooltip="إضافة فاتورة جديدة">إضافة فاتورة</button>
+            </div>
+        </div>
+
+        <!-- قسم كشوف المصاريف -->
+        <div class="section">
+            <h2>كشوف المصاريف</h2>
+            <div class="scrollable-container" id="expensesContainer"></div>
+            <div class="button-group">
+                <button class="btn btn-primary" onclick="addExpense()" data-tooltip="إضافة كشف مصاريف جديد">إضافة كشف مصاريف</button>
+            </div>
+        </div>
+
+        <!-- أزرار التحكم -->
+        <div class="button-group" style="justify-content: center;">
+            <button class="btn btn-success" onclick="validateDocuments()" data-tooltip="التحقق من جميع الوثائق المدخلة">التحقق من الوثائق</button>
+            <button class="btn btn-danger" onclick="resetForm()" data-tooltip="مسح جميع البيانات المدخلة">إعادة تعيين</button>
+        </div>
+
+        <!-- قسم النتائج -->
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <h2>نتائج التحقق</h2>
+            <div id="resultsContainer"></div>
+            <div class="total-section" id="totalSection" style="display: none;">
+                <h3>مجموع الفواتير المعتمدة</h3>
+                <div class="amount" id="totalAmount">0 د</div>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        let invoiceCount = 0;
+        let expenseCount = 0;
+
+        function addInvoice() {
+            invoiceCount++;
+            const container = document.getElementById('invoicesContainer');
+            const invoiceHTML = `
+                <div class="invoice-item" id="invoice-${invoiceCount}">
+                    <div class="single-row">
+                        <div class="form-group">
+                            <label>نوع النشاط:</label>
+                            <select class="activity-type" id="activityType-${invoiceCount}">
+                                <option value="">اختر نوع النشاط</option>
+                                <option value="well">بئر</option>
+                                <option value="pump">مضخة</option>
+                                <option value="electricity">كهربة بئر</option>
+                                <option value="accessories">توابع الجار</option>
+                                <option value="other">أخرى</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>تاريخ الفاتورة:</label>
+                            <input type="date" class="invoice-date" id="invoiceDate-${invoiceCount}">
+                        </div>
+                        <div class="form-group">
+                            <label>مبلغ الفاتورة (د):</label>
+                            <input type="number" class="invoice-amount" id="invoiceAmount-${invoiceCount}" placeholder="0.00" min="0" step="0.01" onchange="checkAmount(${invoiceCount})">
+                        </div>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" class="has-invoice-number" id="hasInvoiceNumber-${invoiceCount}">
+                                <label for="hasInvoiceNumber-${invoiceCount}">رقم الفاتورة</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" class="has-tax-id" id="hasTaxId-${invoiceCount}">
+                                <label for="hasTaxId-${invoiceCount}">المعرف الجبائي</label>
+                            </div>
+                            <div class="checkbox-item" id="bankTransferCheckboxGroup-${invoiceCount}" style="display: none;">
+                                <input type="checkbox" class="has-bank-transfer" id="hasBankTransfer-${invoiceCount}">
+                                <label for="hasBankTransfer-${invoiceCount}">تحويل بنكي</label>
+                            </div>
+                        </div>
+                        <button class="btn btn-danger" onclick="removeInvoice(${invoiceCount})">حذف</button>
+                    </div>
+                    <div class="invoice-result" id="invoiceResult-${invoiceCount}" style="display: none;"></div>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', invoiceHTML);
+        }
+
+        function checkAmount(invoiceId) {
+            const amountInput = document.getElementById(`invoiceAmount-${invoiceId}`);
+            const bankTransferCheckboxGroup = document.getElementById(`bankTransferCheckboxGroup-${invoiceId}`);
+            const amount = parseFloat(amountInput.value) || 0;
+            
+            if (amount >= 5000) {
+                bankTransferCheckboxGroup.style.display = 'block';
+            } else {
+                bankTransferCheckboxGroup.style.display = 'none';
+            }
+        }
+
+        function addExpense() {
+            expenseCount++;
+            const container = document.getElementById('expensesContainer');
+            const expenseHTML = `
+                <div class="expense-item" id="expense-${expenseCount}">
+                    <div class="single-row">
+                        <div class="form-group">
+                            <label>تاريخ كشف المصاريف:</label>
+                            <input type="date" class="expense-date" id="expenseDate-${expenseCount}">
+                        </div>
+                        <div class="form-group">
+                            <label>مبلغ كشف المصاريف (د):</label>
+                            <input type="number" class="expense-amount" id="expenseAmount-${expenseCount}" placeholder="0.00" min="0" step="0.01">
+                        </div>
+                        <button class="btn btn-danger" onclick="removeExpense(${expenseCount})">حذف</button>
+                    </div>
+                    <div class="expense-result" id="expenseResult-${expenseCount}" style="display: none;"></div>
+                </div>
+            `;
+            container.insertAdjacentHTML('beforeend', expenseHTML);
+        }
+
+        function removeInvoice(id) {
+            const element = document.getElementById(`invoice-${id}`);
+            if (element) {
+                element.remove();
+            }
+        }
+
+        function removeExpense(id) {
+            const element = document.getElementById(`expense-${id}`);
+            if (element) {
+                element.remove();
+            }
+        }
+
+        function validateDocuments() {
+            const declarationDate = document.getElementById('declarationDate').value;
+            
+            if (!declarationDate) {
+                alert('الرجاء إدخال تاريخ التصريح بالاستثمار');
+                return;
+            }
+
+            const declarationDateObj = new Date(declarationDate);
+            const results = [];
+            let totalApprovedAmount = 0;
+
+            // التحقق من الفواتير
+            const invoiceItems = document.querySelectorAll('.invoice-item');
+            invoiceItems.forEach((item, index) => {
+                const invoiceDate = item.querySelector('.invoice-date').value;
+                const invoiceAmount = parseFloat(item.querySelector('.invoice-amount').value) || 0;
+                const activityType = item.querySelector('.activity-type').value;
+                const hasInvoiceNumber = item.querySelector('.has-invoice-number').checked;
+                const hasTaxId = item.querySelector('.has-tax-id').checked;
+                const hasBankTransfer = item.querySelector('.has-bank-transfer') ? item.querySelector('.has-bank-transfer').checked : false;
+
+                if (!invoiceDate || !invoiceAmount) {
+                    return;
+                }
+
+                const invoiceDateObj = new Date(invoiceDate);
+                const status = [];
+                let isValid = false;
+
+                // حساب الفرق بالسنوات
+                const timeDiff = invoiceDateObj - declarationDateObj;
+                const yearsDiff = timeDiff / (1000 * 60 * 60 * 24 * 365);
+
+                if (invoiceDateObj < declarationDateObj) {
+                    status.push('منجز قبل التصريح وهو مرفوض');
+                } else if (yearsDiff >= 4) {
+                    status.push('استثمار تجاوز 4 سنوات وهو مرفوض');
+                } else if (yearsDiff > 1 && ['well', 'pump', 'electricity', 'accessories'].includes(activityType)) {
+                    status.push('إنجاز الاستثمار بعد سنة وهو مرفوض');
+                } else {
+                    // الفاتورة في المدة المسموحة
+                    if (invoiceAmount < 5000) {
+                        status.push('فاتورة معتمدة');
+                        isValid = true;
+                        totalApprovedAmount += invoiceAmount;
+                    } else {
+                        status.push('فاتورة غير معتمدة (المبلغ >= 5000 د)');
+                    }
+                }
+
+                // التحقق من checkboxes
+                if (!hasInvoiceNumber) {
+                    status.push('⚠️ لا يوجد رقم الفاتورة');
+                }
+
+                if (!hasTaxId) {
+                    status.push('⚠️ لا يوجد المعرف الجبائي');
+                }
+
+                if (invoiceAmount >= 5000 && !hasBankTransfer) {
+                    status.push('⚠️ يجب إرفاق التحويل البنكي للمبالغ >= 5000 د');
+                }
+
+                // عرض النتيجة مباشرة تحت الفاتورة
+                const resultDiv = item.querySelector('.invoice-result');
+                resultDiv.style.display = 'block';
+                resultDiv.className = 'invoice-result ' + (isValid ? 'valid' : 'invalid');
+                resultDiv.innerHTML = `<strong>${isValid ? '✅ معتمدة' : '❌ مرفوضة'}</strong><br>${status.join(' | ')}`;
+
+                results.push({
+                    type: 'فاتورة',
+                    date: invoiceDate,
+                    amount: invoiceAmount,
+                    status: status.join(' | '),
+                    isValid: isValid
+                });
+            });
+
+            // التحقق من كشوف المصاريف
+            const expenseItems = document.querySelectorAll('.expense-item');
+            expenseItems.forEach((item, index) => {
+                const expenseDate = item.querySelector('.expense-date').value;
+                const expenseAmount = parseFloat(item.querySelector('.expense-amount').value) || 0;
+
+                if (!expenseDate || !expenseAmount) {
+                    return;
+                }
+
+                const expenseDateObj = new Date(expenseDate);
+                const status = [];
+                let isValid = false;
+
+                const timeDiff = expenseDateObj - declarationDateObj;
+                const yearsDiff = timeDiff / (1000 * 60 * 60 * 24 * 365);
+
+                if (expenseDateObj < declarationDateObj) {
+                    status.push('منجز قبل التصريح وهو مرفوض');
+                } else if (yearsDiff >= 4) {
+                    status.push('استثمار تجاوز 4 سنوات وهو مرفوض');
+                } else {
+                    // كشف المصاريف في المدة المسموحة
+                    if (expenseAmount < 5000) {
+                        status.push('كشف مصاريف معتمد');
+                        isValid = true;
+                        totalApprovedAmount += expenseAmount;
+                    } else {
+                        status.push('كشف مصاريف غير معتمد (المبلغ >= 5000 د)');
+                    }
+                }
+
+                // عرض النتيجة مباشرة تحت كشف المصاريف
+                const resultDiv = item.querySelector('.expense-result');
+                resultDiv.style.display = 'block';
+                resultDiv.className = 'expense-result ' + (isValid ? 'valid' : 'invalid');
+                resultDiv.innerHTML = `<strong>${isValid ? '✅ معتمد' : '❌ مرفوض'}</strong><br>${status.join(' | ')}`;
+
+                results.push({
+                    type: 'كشف مصاريف',
+                    date: expenseDate,
+                    amount: expenseAmount,
+                    status: status.join(' | '),
+                    isValid: isValid
+                });
+            });
+
+            // عرض النتائج
+            displayResults(results, totalApprovedAmount);
+        }
+
+        function displayResults(results, totalAmount) {
+            const resultsSection = document.getElementById('resultsSection');
+            const resultsContainer = document.getElementById('resultsContainer');
+            const totalSection = document.getElementById('totalSection');
+            const totalAmountDisplay = document.getElementById('totalAmount');
+
+            // إخفاء قسم النتائج المنفصل لأن النتائج تظهر مباشرة تحت كل فاتورة وكشف مصاريف
+            resultsContainer.innerHTML = '';
+            resultsContainer.style.display = 'none';
+
+            // عرض المجموع فقط
+            totalAmountDisplay.textContent = totalAmount.toFixed(2) + ' د';
+            totalSection.style.display = 'block';
+            resultsSection.style.display = 'block';
+        }
+
+        function resetForm() {
+            document.getElementById('declarationDate').value = '';
+            document.getElementById('invoicesContainer').innerHTML = '';
+            document.getElementById('expensesContainer').innerHTML = '';
+            document.getElementById('resultsSection').style.display = 'none';
+            document.getElementById('resultsContainer').style.display = 'none';
+            invoiceCount = 0;
+            expenseCount = 0;
+        }
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // إضافة فاتورة وكشف مصاريف افتراضيين عند التحميل
+        window.onload = function() {
+            addInvoice();
+            addExpense();
+        };
+    </script>
+</body>
+</html>
